@@ -1,0 +1,16 @@
+{
+  "id": "no-model-artifacts",
+  "title": "Remove tool and model leftovers",
+  "category": "writing",
+  "direction": "dont",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Any published or sent text. Quoting these strings to discuss them is fine; put them in code or a quotation.",
+  "rule": "Remove citation tokens, assistant self-reference, training-cutoff disclaimers, and chatbot tracking parameters in links. Check that the claim they were attached to still has a real source.",
+  "example": "Rainfall rose 8% in 2024 ([agency report](https://example.org/report)).",
+  "counterexample": "As an AI language model, I cannot verify this, but rainfall rose 8% :contentReference[oaicite:0]{index=0}.",
+  "rationale": "These strings are production errors, and a missing citation can hide an unsupported claim.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

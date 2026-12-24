@@ -1,0 +1,16 @@
+{
+  "id": "avoid-default-gradient-styling",
+  "title": "Choose color from the brand, not a default gradient",
+  "category": "taste",
+  "direction": "dont",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Web and app interfaces. An established brand that uses these gradients keeps them.",
+  "rule": "Do not reach for gradient headline text or a purple-to-pink or indigo-to-blue wash when no brand or content reason calls for it.",
+  "example": "A solid headline color taken from the product’s existing palette, with one accent reserved for the primary action.",
+  "counterexample": "A landing page with gradient-filled headline text over a purple-to-pink hero and matching gradient buttons.",
+  "rationale": "This styling is a common generated default, so it says little about the product. It is a preference, not an error.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

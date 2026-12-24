@@ -61,6 +61,15 @@ The issue-form validator also runs when a `[Rule]` issue is opened or edited. It
 
 If PR creation is blocked, check **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**. This setting permits creation; the workflow does not approve or merge PRs. The generated branch and a seven-day patch artifact remain available when generation succeeded. Enable the setting or create the PR from that branch, then rerun if needed. [GitHub's repository Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
 
+## Add or change an automatic check
+
+Checks live in `deslopify/lint/checks.json`. Each one points to a rule ID and carries `hits` it must flag and `misses` it must not; the tests run both. Add a check only when a pattern is specific enough to be useful without reading the whole draft.
+
+- `severity`: `error` for leftovers that should never ship, `warn` for stock phrasing, `info` for wording that is often fine.
+- `target`: `prose` (quotations, code, and markup removed; case-insensitive), `raw` (URLs included), or `design` (markup and styles).
+- A leading `^^` means the start of a sentence, line, or list item.
+- `fix` is replacement text. Add it only when deleting the match cannot change what the author meant.
+
 ## Agent or direct PR contribution
 
 Canonical records are in `deslopify/rules/<category>/<id>.json`. Stable IDs let agents update a rule instead of appending a duplicate. Each record contains:

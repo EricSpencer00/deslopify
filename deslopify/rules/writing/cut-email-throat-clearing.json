@@ -1,0 +1,16 @@
+{
+  "id": "cut-email-throat-clearing",
+  "title": "Open emails with the reason for writing",
+  "category": "writing",
+  "direction": "do",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Emails and messages. Keep a personal greeting that refers to something real between the two people.",
+  "rule": "Start with the request, answer, or news. Drop stock openers such as “I hope this email finds you well” and “I wanted to reach out to”.",
+  "example": "Hi Sam, can you approve the revised quote by Thursday?",
+  "counterexample": "Hi Sam, I hope this email finds you well. I wanted to reach out to touch base about the revised quote.",
+  "rationale": "The reader learns what is needed from the first line.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

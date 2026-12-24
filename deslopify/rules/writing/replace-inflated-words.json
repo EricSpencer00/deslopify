@@ -1,0 +1,16 @@
+{
+  "id": "replace-inflated-words",
+  "title": "Use the plain word when it means the same",
+  "category": "writing",
+  "direction": "do",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Any writing. Judge each use: keep a word used literally or as a term of art.",
+  "rule": "Replace inflated wording such as “delve into”, “leverage”, “seamless”, or “a testament to” with the plain word or a concrete fact, when nothing is lost.",
+  "example": "This report examines why the import failed.",
+  "counterexample": "This report delves into the rich tapestry of factors behind the import failure.",
+  "rationale": "Plain words are faster to read and harder to use as a substitute for evidence.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

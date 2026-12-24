@@ -3,6 +3,15 @@ name: deslopify
 description: Apply reviewed writing, taste, and design dos and don'ts, with company and model-specific guidance, to reader-facing prose and interfaces.
 ---
 
+## Edit a draft
+
+1. If you can run Python, check the file first: `python3 <skill-directory>/scripts/deslopify.py check <file>`. Treat each finding as a passage to reread, not an order to delete it. A clean result does not mean the draft is good.
+2. Apply the rules below. Most problems, such as unsupported claims, repetition, or irrelevant detail, need reading rather than pattern matching.
+3. Compare the edit with the original: every number, name, link, condition, and qualification the reader needs must survive, with the same meaning. Do not add facts.
+4. Return the edited text on its own, without a preamble or sign-off.
+
+`deslopify.py fix --diff <file>` previews the few deletions safe enough to automate; `explain <id>` shows the rule behind a finding.
+
 ## Pick the relevant rules
 
 Read [fac — dos](fac/_template/general.md) and [ne fac — don'ts](ne-fac/_template/general.md).

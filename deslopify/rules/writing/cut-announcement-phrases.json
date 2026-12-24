@@ -1,0 +1,16 @@
+{
+  "id": "cut-announcement-phrases",
+  "title": "State the point without announcing it",
+  "category": "writing",
+  "direction": "dont",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Expository prose, emails, and page copy. Keep a transition that carries real logic, such as a contrast or a cause.",
+  "rule": "Do not preface a point with phrases that only say a point is coming, such as “It’s important to note that”, “In today’s fast-paced world”, or “Let’s dive in”.",
+  "example": "Deleting a workspace also deletes its backups.",
+  "counterexample": "It’s important to note that, in today’s fast-paced digital landscape, deleting a workspace also deletes its backups.",
+  "rationale": "The preamble delays the fact and adds nothing to it.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

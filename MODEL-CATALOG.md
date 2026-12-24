@@ -381,6 +381,8 @@
 │   │       │       │   └── glm-5.3.md
 │   │       │       └── general.md — company guidance
 │   │       └── general.md — all-model guidance
+│   ├── lint/
+│   │   └── checks.json — automatic checks with hit and miss samples
 │   ├── ne-fac/
 │   │   └── _template/
 │   │       ├── models/ — company model slots
@@ -751,8 +753,11 @@
 │   ├── rules/ — canonical writing, taste, and design records
 │   │   ├── design/
 │   │   │   ├── preserve-needed-ui-copy.json — canonical rule record
-│   │   │   └── remove-redundant-ui-copy.json — canonical rule record
+│   │   │   ├── remove-redundant-ui-copy.json — canonical rule record
+│   │   │   ├── ship-real-content.json — canonical rule record
+│   │   │   └── use-meaningful-icons.json — canonical rule record
 │   │   ├── taste/
+│   │   │   ├── avoid-default-gradient-styling.json — canonical rule record
 │   │   │   └── meaning-before-phrase-lists.json — canonical rule record
 │   │   └── writing/
 │   │       ├── about-pages-answer-questions.json — canonical rule record
@@ -763,16 +768,21 @@
 │   │       ├── argument-led-length.json — canonical rule record
 │   │       ├── audience-relevant-details.json — canonical rule record
 │   │       ├── cohere-retain-character-details.json — canonical rule record
+│   │       ├── cut-announcement-phrases.json — canonical rule record
+│   │       ├── cut-email-throat-clearing.json — canonical rule record
 │   │       ├── cut-repetition.json — canonical rule record
 │   │       ├── deepseek-edit-without-inflation.json — canonical rule record
 │   │       ├── dont-diagnose-authorship-by-polish.json — canonical rule record
 │   │       ├── dont-fake-human-errors.json — canonical rule record
 │   │       ├── dont-repeat-aphorisms.json — canonical rule record
+│   │       ├── fill-template-placeholders.json — canonical rule record
 │   │       ├── google-dont-add-stock-fiction.json — canonical rule record
 │   │       ├── meta-preserve-scene-detail.json — canonical rule record
 │   │       ├── minimax-preserve-distinct-passages.json — canonical rule record
 │   │       ├── mistral-distinct-alternatives.json — canonical rule record
 │   │       ├── moonshot-check-continuity.json — canonical rule record
+│   │       ├── no-chatbot-framing.json — canonical rule record
+│   │       ├── no-model-artifacts.json — canonical rule record
 │   │       ├── nvidia-continuous-prose.json — canonical rule record
 │   │       ├── omit-unneeded-version-history.json — canonical rule record
 │   │       ├── openai-no-academic-boilerplate.json — canonical rule record
@@ -780,12 +790,15 @@
 │   │       ├── openai-no-unrelated-creatures.json — canonical rule record
 │   │       ├── preserve-author-voice.json — canonical rule record
 │   │       ├── public-copy-without-diagnostics.json — canonical rule record
+│   │       ├── replace-inflated-words.json — canonical rule record
+│   │       ├── state-claims-directly.json — canonical rule record
 │   │       ├── support-vague-claims.json — canonical rule record
 │   │       ├── useful-product-specs.json — canonical rule record
 │   │       ├── xai-new-ideas.json — canonical rule record
 │   │       ├── xai-vary-repeated-actions.json — canonical rule record
 │   │       └── z-ai-preserve-dialogue-conventions.json — canonical rule record
 │   ├── scripts/
+│   │   ├── deslopify.py — check, fix, and explain drafts
 │   │   └── rules.py — validate, generate, and select rules
 │   └── SKILL.md — skill entrypoint
 ├── scripts/
@@ -802,9 +815,18 @@
 │   ├── og.png — link preview image
 │   └── style.css — website styles
 ├── tests/
+│   ├── corpus/
+│   │   ├── email.after.eml — linter before/after sample
+│   │   ├── email.before.eml — linter before/after sample
+│   │   ├── human.md — linter before/after sample
+│   │   ├── landing.after.html — linter before/after sample
+│   │   ├── landing.before.html — linter before/after sample
+│   │   ├── report.after.md — linter before/after sample
+│   │   └── report.before.md — linter before/after sample
 │   ├── fixtures/
 │   │   └── rewrites.json — repository file
 │   ├── test_content.py — repository file
+│   ├── test_lint.py — linter and CLI tests
 │   ├── test_rule_pull_request.py — repository file
 │   ├── test_rules.py — repository file
 │   └── test_site.py — website build tests

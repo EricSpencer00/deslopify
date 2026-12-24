@@ -1,0 +1,393 @@
+[
+  {
+    "id": "citation-token",
+    "rule": "no-model-artifacts",
+    "severity": "error",
+    "target": "prose",
+    "pattern": " ?(?::contentReference\\[oaicite:\\d+\\](?:\\{index=\\d+\\})?|【\\d+†[^】\\n]*】|\\ue200(?:file)?cite[^\\ue201\\n]*\\ue201|\\bturn\\d+(?:search|view|news|file)\\d+\\b)",
+    "message": "Leftover citation token. Check the claim has a real source.",
+    "hits": [
+      "Rain rose 8% :contentReference[oaicite:0]{index=0}.",
+      "See turn0search3 for details."
+    ],
+    "misses": [
+      "The turn 3 search found it.",
+      "See [1] for details."
+    ],
+    "fix": ""
+  },
+  {
+    "id": "tracking-param",
+    "rule": "no-model-artifacts",
+    "severity": "error",
+    "target": "raw",
+    "pattern": "\\?utm_source=(?:chatgpt\\.com|openai|claude\\.ai|perplexity)(?![\\w&-]|\\.\\w)|&utm_source=(?:chatgpt\\.com|openai|claude\\.ai|perplexity)(?![\\w-]|\\.\\w)",
+    "message": "Chatbot tracking parameter in a link.",
+    "hits": [
+      "See https://example.org/a?utm_source=chatgpt.com today.",
+      "[a](https://example.org/a?id=2&utm_source=openai)"
+    ],
+    "misses": [
+      "https://example.org/a?utm_source=newsletter"
+    ],
+    "fix": ""
+  },
+  {
+    "id": "assistant-self-reference",
+    "rule": "no-model-artifacts",
+    "severity": "error",
+    "target": "prose",
+    "pattern": "\\bas an ai(?: language)? model\\b|\\bas a large language model\\b|\\bas of my (?:last )?(?:knowledge|training) (?:update|cutoff)\\b|\\bmy (?:knowledge|training) (?:data )?cutoff\\b",
+    "message": "Assistant talking about itself.",
+    "hits": [
+      "As an AI language model, I cannot browse.",
+      "As of my last knowledge update, it was open."
+    ],
+    "misses": [
+      "We train an AI model on invoices.",
+      "The knowledge base was updated."
+    ]
+  },
+  {
+    "id": "placeholder",
+    "rule": "fill-template-placeholders",
+    "severity": "error",
+    "target": "prose",
+    "pattern": "(?<![\\w\\]])(?:\\[(?:your|recipient(?:'s)?|company|client|insert)(?: [^\\]\\n]{0,40})?\\](?![\\(\\[:])|\\[(?:name|date)\\](?![\\(\\[:])|\\{\\{ ?(?:your_name|first_?name|company_name) ?\\}\\})",
+    "message": "Unfilled placeholder. Fill it from the author or remove the sentence.",
+    "hits": [
+      "Best, [Your Name]",
+      "Dear [Recipient's Name],",
+      "I love what [Company] does."
+    ],
+    "misses": [
+      "See [the company page](https://example.org).",
+      "Item [1] is done.",
+      "The array[name] lookup."
+    ]
+  },
+  {
+    "id": "chatbot-preamble",
+    "rule": "no-chatbot-framing",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "^^(?:great|excellent|good|fantastic) question[!.](?:[ \\t]+|(?=\\n)|$)",
+    "message": "Assistant praise before the answer.",
+    "hits": [
+      "Great question! The cache is local."
+    ],
+    "misses": [
+      "That is a great question to ask the vendor.",
+      "We will certainly ship Friday."
+    ],
+    "fix": ""
+  },
+  {
+    "id": "chatbot-acknowledgement",
+    "rule": "no-chatbot-framing",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "^^(?:(?:certainly|absolutely|of course|sure thing)!|(?:sure|certainly|absolutely)[,!] here(?:'s| is| are)\\b)",
+    "message": "Possible assistant preamble; keep it if it answers someone.",
+    "hits": [
+      "Certainly! The totals are below.",
+      "Sure, here's the list."
+    ],
+    "misses": [
+      "We will certainly ship Friday."
+    ]
+  },
+  {
+    "id": "here-is-your-draft",
+    "rule": "no-chatbot-framing",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "^^here(?:'s| is) (?:a|an|the|your) (?:polished|revised|improved|refined|rewritten|updated) (?:version|draft)(?: of (?:your|the) [\\w ]{1,30})?[:.]",
+    "message": "Assistant wrapper around the draft.",
+    "hits": [
+      "Here's a polished version of your email: Hi Sam."
+    ],
+    "misses": [
+      "Here is the draft contract you asked for."
+    ]
+  },
+  {
+    "id": "chatbot-signoff",
+    "rule": "no-chatbot-framing",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "^^(?:i hope this helps|hope this helps)[.!](?:[ \\t]+|(?=\\n)|$)",
+    "message": "Assistant sign-off.",
+    "hits": [
+      "Totals are attached. I hope this helps!"
+    ],
+    "misses": [
+      "I hope this helps the team decide."
+    ],
+    "fix": ""
+  },
+  {
+    "id": "chatbot-offer",
+    "rule": "no-chatbot-framing",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "^^(?:let me know if you(?:'d like| would like) me to|would you like me to) [^.!?\\n]{1,60}[.!?]",
+    "message": "Possible assistant offer; keep it if you mean it.",
+    "hits": [
+      "Would you like me to expand this?"
+    ],
+    "misses": [
+      "Let me know if you can attend."
+    ]
+  },
+  {
+    "id": "finds-you-well",
+    "rule": "cut-email-throat-clearing",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "\\bi hope (?:this (?:e-?mail|message|note) finds you|you(?:'re| are)(?: doing)?)(?: well)?[.!](?:[ \\t]+|(?=\\n)|$)",
+    "message": "Stock email opener.",
+    "hits": [
+      "Hi Sam, I hope this email finds you well. The quote is in.",
+      "I hope you're doing well!"
+    ],
+    "misses": [
+      "I hope you're able to join.",
+      "I hope the move went well."
+    ],
+    "fix": ""
+  },
+  {
+    "id": "reaching-out",
+    "rule": "cut-email-throat-clearing",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "\\bi(?:'m| am)? (?:wanted to|just wanted to|am writing to|writing to|just) (?:reach(?:ing)? out|touch(?:ing)? base|circl(?:e|ing) back)\\b",
+    "message": "Say what you need instead.",
+    "hits": [
+      "I wanted to reach out about the quote.",
+      "I'm writing to touch base."
+    ],
+    "misses": [
+      "Reach out to support if it fails.",
+      "I wanted to ask about the quote."
+    ]
+  },
+  {
+    "id": "do-not-hesitate",
+    "rule": "cut-email-throat-clearing",
+    "severity": "info",
+    "target": "prose",
+    "pattern": "\\b(?:please )?(?:do not|don't) hesitate to (?:reach out|contact (?:me|us))\\b",
+    "message": "Stock closer; keep only if the offer matters.",
+    "hits": [
+      "Please do not hesitate to reach out."
+    ],
+    "misses": [
+      "Do not hesitate at the stop line."
+    ]
+  },
+  {
+    "id": "worth-noting",
+    "rule": "cut-announcement-phrases",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "^^(?:it(?:'s| is) (?:important|worth) (?:to note|noting|to remember|mentioning) that|it should be noted that) ",
+    "message": "Announces a point instead of making it.",
+    "hits": [
+      "It's important to note that backups are deleted.",
+      "Done. It is worth noting that we did not test it."
+    ],
+    "misses": [
+      "The note says it is important.",
+      "Is it worth noting?"
+    ],
+    "fix": ""
+  },
+  {
+    "id": "fast-paced-world",
+    "rule": "cut-announcement-phrases",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "\\bin today's (?:\\w+[- ]){0,2}?(?:fast-paced |ever-evolving |rapidly (?:evolving|changing) |digital |modern )(?:\\w+ )?(?:world|landscape|age|era)\\b|\\bin the ever-evolving (?:world|landscape) of\\b",
+    "message": "Generic scene-setting.",
+    "hits": [
+      "In today's fast-paced digital world, speed matters.",
+      "In the ever-evolving landscape of AI, we adapt."
+    ],
+    "misses": [
+      "In today's meeting we chose a vendor."
+    ]
+  },
+  {
+    "id": "lets-dive-in",
+    "rule": "cut-announcement-phrases",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "\\blet(?:'s| us) (?:dive (?:in|into|deeper)|delve into|unpack)\\b|\\bwithout further ado\\b",
+    "message": "Announces the content instead of giving it.",
+    "hits": [
+      "Let's dive into the results."
+    ],
+    "misses": [
+      "The kids dive into the pool."
+    ]
+  },
+  {
+    "id": "in-conclusion",
+    "rule": "cut-announcement-phrases",
+    "severity": "info",
+    "target": "prose",
+    "pattern": "^^(?:in conclusion|in summary|ultimately|at the end of the day),",
+    "message": "Check the closing adds something new.",
+    "hits": [
+      "In conclusion, caching matters."
+    ],
+    "misses": [
+      "The summary table is below."
+    ]
+  },
+  {
+    "id": "not-just-but",
+    "rule": "state-claims-directly",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "\\b(?:it|this|that)(?:'s| is)(?: not|n't) (?:just|merely|only|simply) [^.!?;\\n]{1,60}(?:[,;.] ?|\\s?[—–-]\\s?)(?:it|this|that)(?:'s| is)\\b|\\b(?:it|this)(?: isn't|'s not) (?:just )?about [^.!?;\\n]{1,60}[,;.—–] ?(?:it|this)(?:'s| is) about\\b",
+    "message": "Denial staged to set up the claim.",
+    "hits": [
+      "It's not just a cache, it's a new way to build.",
+      "This isn't about speed. It's about trust.",
+      "That is not merely a bug—it is a design flaw."
+    ],
+    "misses": [
+      "It's not just the server that failed.",
+      "It is not ready, and it is late."
+    ]
+  },
+  {
+    "id": "self-answered-teaser",
+    "rule": "state-claims-directly",
+    "severity": "warn",
+    "target": "prose",
+    "pattern": "^^the (?:result|best part|catch|kicker|takeaway|bottom line)\\? ",
+    "message": "Self-answered teaser.",
+    "hits": [
+      "The result? Faster builds."
+    ],
+    "misses": [
+      "What was the result? We do not know."
+    ]
+  },
+  {
+    "id": "inflated-word",
+    "rule": "replace-inflated-words",
+    "severity": "info",
+    "target": "prose",
+    "pattern": "\\b(?:delv(?:e|es|ed|ing)|tapestry|testament to|leverag(?:e|es|ed|ing)|seamless(?:ly)?|game[- ]changer|cutting-edge|revolutioniz(?:e|es|ed|ing)|supercharg(?:e|es|ed|ing)|unlock(?:s|ing)? (?:the )?(?:power|potential)|elevate your|empower(?:s|ing)? (?:you|your|teams?|users?)|multifaceted|pivotal|underscor(?:es|ing) (?:the|its|our) (?:\\w+ )?(?:importance|need|significance|value|potential|commitment))\\b",
+    "message": "Often inflated; keep it if literal.",
+    "hits": [
+      "This delves into the data.",
+      "A seamless, cutting-edge tool.",
+      "Unlock the power of your data.",
+      "This underscores its transformative potential."
+    ],
+    "misses": [
+      "The robust estimator resists outliers.",
+      "Unlock the door.",
+      "We measured the lever arm.",
+      "Names with underscores are private."
+    ]
+  },
+  {
+    "id": "unsupported-superlative",
+    "rule": "support-vague-claims",
+    "severity": "info",
+    "target": "prose",
+    "pattern": "\\b(?:incredible|unparalleled|world-class|best-in-class|blazing(?:ly)?[- ]fast|next-level|transformative)\\b",
+    "message": "Praise without evidence; give the number or example.",
+    "hits": [
+      "Blazing fast, world-class search."
+    ],
+    "misses": [
+      "Search returns in 40 ms."
+    ]
+  },
+  {
+    "id": "gradient-text",
+    "rule": "avoid-default-gradient-styling",
+    "severity": "info",
+    "target": "design",
+    "pattern": "(?:-webkit-)?background-clip\\s*:\\s*text|\\bbg-clip-text\\b|\\bbackgroundClip\\s*:\\s*['\\\"]text",
+    "message": "Gradient text. Keep it if the brand calls for it.",
+    "hits": [
+      "h1 { -webkit-background-clip: text; }",
+      "<h1 class=\"bg-clip-text text-transparent\">"
+    ],
+    "misses": [
+      "div { background-clip: padding-box; }"
+    ]
+  },
+  {
+    "id": "purple-gradient",
+    "rule": "avoid-default-gradient-styling",
+    "severity": "info",
+    "target": "design",
+    "pattern": "\\bfrom-(?:purple|violet|indigo|fuchsia)-\\d+\\b[^\\\"'\\n]{0,80}\\bto-(?:pink|blue|purple|fuchsia|indigo|violet|cyan)-\\d+\\b|linear-gradient\\([^)\\n]*#(?:667eea|764ba2|8b5cf6|a855f7|6366f1|7c3aed|ec4899)\\b[^)\\n]*\\)",
+    "message": "Default-looking purple gradient.",
+    "hits": [
+      "<div class=\"bg-gradient-to-r from-purple-500 to-pink-500\">",
+      ".hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }"
+    ],
+    "misses": [
+      "<div class=\"from-slate-900 to-slate-700\">",
+      ".a { background: linear-gradient(#fff, #eee); }"
+    ],
+    "flags": "i"
+  },
+  {
+    "id": "emoji-heading",
+    "rule": "use-meaningful-icons",
+    "severity": "warn",
+    "target": "design",
+    "pattern": "(?:<(?:h[1-6]|button)\\b[^>\\n]*>\\s*|^#{1,6}[ \\t]+)[\\U0001F300-\\U0001FAFF\\u2728\\u2705\\u26A1]",
+    "message": "Emoji used as an icon.",
+    "hits": [
+      "<h3>🚀 Blazing Fast</h3>",
+      "## ✨ Features"
+    ],
+    "misses": [
+      "<h3>Export reports</h3>",
+      "<p>Shipped it 🎉</p>"
+    ]
+  },
+  {
+    "id": "lorem-ipsum",
+    "rule": "ship-real-content",
+    "severity": "error",
+    "target": "design",
+    "pattern": "\\blorem ipsum\\b",
+    "message": "Placeholder copy.",
+    "hits": [
+      "<p>Lorem ipsum dolor sit amet.</p>"
+    ],
+    "misses": [
+      "<p>Loren wrote this.</p>"
+    ],
+    "flags": "i"
+  },
+  {
+    "id": "dead-link",
+    "rule": "ship-real-content",
+    "severity": "warn",
+    "target": "design",
+    "pattern": "<a\\b[^>\\n]*\\bhref=(?:\\\"#?\\\"|'#?')",
+    "message": "Link goes nowhere.",
+    "hits": [
+      "<a href=\"#\">Pricing</a>"
+    ],
+    "misses": [
+      "<a href=\"#pricing\">Pricing</a>",
+      "<a href=\"/pricing\">Pricing</a>"
+    ]
+  }
+]

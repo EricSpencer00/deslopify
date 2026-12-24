@@ -1,0 +1,16 @@
+{
+  "id": "state-claims-directly",
+  "title": "State the claim instead of staging it",
+  "category": "writing",
+  "direction": "dont",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Explanatory and persuasive prose. Keep a contrast when the rejected idea is one the reader actually holds.",
+  "rule": "Do not build a claim out of a denial nobody made (“It’s not just X, it’s Y”) or a self-answered teaser (“The result? Faster builds.”).",
+  "example": "The cache cuts median build time from 90 to 40 seconds.",
+  "counterexample": "It’s not just a cache. It’s a whole new way to build. The result? Speed.",
+  "rationale": "The staged contrast spends words on a position the reader did not have.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

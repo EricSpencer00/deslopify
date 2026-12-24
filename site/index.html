@@ -88,6 +88,9 @@ mkdir -p .agents/skills && cp -R /tmp/deslopify/deslopify .agents/skills/</code>
         It does not guess the model from a draft’s style, and it does not stretch one model’s habit to all of them.</p>
       <p>Some text is never cut for being “AI-sounding”: UI labels, accessible names, instructions, errors,
         product facts, and required disclosures.</p>
+      <p>A bundled linter flags the mechanical habits (chatbot sign-offs, leftover citation tokens, unfilled blanks,
+        stock phrases, default gradients) and points each finding to its rule. It flags passages to reread; it does not judge who wrote them.</p>
+      <div class="code"><pre><code>python3 .claude/skills/deslopify/scripts/deslopify.py check draft.md</code></pre></div>
       <p>To see only the rules that apply to a task, run the bundled script (Python 3, standard library only):</p>
       <div class="code"><pre><code>python3 .claude/skills/deslopify/scripts/rules.py select --category writing --company openai --model gpt-5.5</code></pre></div>
       <p class="small">Add <code>--format json</code> for structured records. Leave out <code>--company</code> and <code>--model</code> for the every-model rules only. For Codex, use the <code>.agents/skills</code> path.</p>
