@@ -1,0 +1,16 @@
+{
+  "id": "no-chatbot-framing",
+  "title": "Deliver the text without chatbot framing",
+  "category": "writing",
+  "direction": "dont",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Any draft handed to a reader, including emails, documents, and page copy. Keep a greeting, offer, or question the author actually means to send.",
+  "rule": "Do not leave assistant preambles or sign-offs such as “Great question!”, “Certainly! Here’s a draft”, or “I hope this helps!” in the deliverable.",
+  "example": "The invoice is attached. Payment is due on 14 March.",
+  "counterexample": "Certainly! Here’s a polished version of your email: The invoice is attached. I hope this helps!",
+  "rationale": "The reader is not the person who asked the assistant for a draft.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

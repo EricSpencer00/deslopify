@@ -40,6 +40,9 @@ def file_note(path: Path) -> str:
         Path("AGENTS.md"): "agent maintenance guide",
         Path("CONTRIBUTING.md"): "rule form, example pair, and Actions workflow",
         Path("deslopify/scripts/rules.py"): "validate, generate, and select rules",
+        Path("deslopify/scripts/deslopify.py"): "check, fix, and explain drafts",
+        Path("deslopify/lint/checks.json"): "automatic checks with hit and miss samples",
+        Path("tests/test_lint.py"): "linter and CLI tests",
         Path("scripts/propose_rule.py"): "issue-form parser and add/change helper",
         Path("scripts/rule_pull_request.py"): "issue-to-PR Actions entrypoint",
         Path("deslopify/references/rule-index.md"): "browsable rule index",
@@ -61,6 +64,8 @@ def file_note(path: Path) -> str:
         return notes[path]
     if path.parts[:2] == ("deslopify", "rules") and path.suffix == ".json":
         return "canonical rule record"
+    if path.parts[:2] == ("tests", "corpus"):
+        return "linter before/after sample"
     if path == Path("README.md"):
         return "purpose, installation, and usage"
     if path == Path("MODEL-CATALOG.md"):

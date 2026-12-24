@@ -1,0 +1,16 @@
+{
+  "id": "fill-template-placeholders",
+  "title": "Fill or remove template placeholders",
+  "category": "writing",
+  "direction": "dont",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Anything about to be sent or published. Keep placeholders in a template that is meant to stay a template.",
+  "rule": "Do not send bracketed blanks such as “[Your Name]” or “[Company]”. Ask the author for the value or remove the sentence; never invent it.",
+  "example": "Best regards, Priya",
+  "counterexample": "Best regards, [Your Name]",
+  "rationale": "An unfilled blank shows the reader that nobody checked the message.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

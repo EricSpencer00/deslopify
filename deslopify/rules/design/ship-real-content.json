@@ -1,0 +1,16 @@
+{
+  "id": "ship-real-content",
+  "title": "Do not ship placeholder content or dead controls",
+  "category": "design",
+  "direction": "dont",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Interfaces shown to users. Prototypes may use placeholders when they are labelled as prototypes.",
+  "rule": "Do not leave lorem ipsum, links that go nowhere, or invented people, quotes, and metrics in a shipped page.",
+  "example": "A pricing link that opens the pricing page, and testimonials only when a real customer gave one.",
+  "counterexample": "A “Pricing” link pointing to “#” above a lorem ipsum testimonial.",
+  "rationale": "Placeholder content misleads visitors and breaks the path they tried to take.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

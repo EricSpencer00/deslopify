@@ -62,6 +62,26 @@ The letter narrates internal draft filenames and revision counters.
 
 **Evidence / source:** Migrated from existing SKILL.md guidance. Examples are illustrative; see deslopify/examples/website-copy.md.
 
+## Open emails with the reason for writing (`cut-email-throat-clearing`)
+
+**Writing · Do · All models**
+
+**When:** Emails and messages. Keep a personal greeting that refers to something real between the two people.
+
+Start with the request, answer, or news. Drop stock openers such as “I hope this email finds you well” and “I wanted to reach out to”.
+
+**Example — follows the rule:**
+
+Hi Sam, can you approve the revised quote by Thursday?
+
+**Counterexample — breaks the rule:**
+
+Hi Sam, I hope this email finds you well. I wanted to reach out to touch base about the revised quote.
+
+**Why:** The reader learns what is needed from the first line.
+
+**Evidence / source:** Illustrative example, not a recorded model output.
+
 ## Delete repetition (`cut-repetition`)
 
 **Writing · Do · All models**
@@ -141,6 +161,26 @@ Remove the size instruction, accessible name, and returns disclosure to make the
 **Why:** Minimalism must retain the information needed to understand and use the interface.
 
 **Evidence / source:** Migrated from existing SKILL.md guidance. Examples are illustrative; see deslopify/examples/website-copy.md.
+
+## Use the plain word when it means the same (`replace-inflated-words`)
+
+**Writing · Do · All models**
+
+**When:** Any writing. Judge each use: keep a word used literally or as a term of art.
+
+Replace inflated wording such as “delve into”, “leverage”, “seamless”, or “a testament to” with the plain word or a concrete fact, when nothing is lost.
+
+**Example — follows the rule:**
+
+This report examines why the import failed.
+
+**Counterexample — breaks the rule:**
+
+This report delves into the rich tapestry of factors behind the import failure.
+
+**Why:** Plain words are faster to read and harder to use as a substitute for evidence.
+
+**Evidence / source:** Illustrative example, not a recorded model output.
 
 ## Make claims concrete (`support-vague-claims`)
 

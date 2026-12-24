@@ -1,0 +1,16 @@
+{
+  "id": "use-meaningful-icons",
+  "title": "Do not decorate headings and features with emoji",
+  "category": "design",
+  "direction": "dont",
+  "scope": "all",
+  "company": null,
+  "model": null,
+  "model_state": null,
+  "context": "Product interfaces and marketing pages. Keep emoji that are user content or part of an established playful voice.",
+  "rule": "Do not prefix headings, buttons, or feature cards with emoji used as stand-in icons.",
+  "example": "A heading that reads “Export reports”, with a consistent icon set only where it helps scanning.",
+  "counterexample": "Feature cards headed “🚀 Blazing Fast”, “🔒 Secure”, and “✨ Magical”.",
+  "rationale": "Emoji render differently across systems, are read aloud by screen readers, and rarely add information.",
+  "evidence": "Illustrative example, not a recorded model output."
+}

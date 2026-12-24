@@ -154,6 +154,19 @@ def select(rules: list[dict], category: str | None, company: str | None, model: 
                  or (rule["company"] == company and (rule["scope"] == "company" or rule["model"] == model)))]
 
 
+def unknown_names(skill: Path, rules: list[dict], company: str | None, model: str | None) -> list[str]:
+    """Explain an empty match: a typo otherwise looks like "no company-specific rules"."""
+    if not company:
+        return []
+    folders = [skill / d / "_template/models" / company for d in ("fac", "ne-fac")]
+    if not any(f.is_dir() for f in folders) and not any(r["company"] == company for r in rules):
+        return [f"unknown company '{company}'; only all-model rules are shown"]
+    if model and not any(r["company"] == company and r["model"] == model for r in rules) and not any(
+            (f / state / f"{model}.md").is_file() for f in folders for state in STATES):
+        return [f"unknown model '{model}' for '{company}'; only all-model and company rules are shown"]
+    return []
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skill", type=Path, default=SKILL)
@@ -178,6 +191,8 @@ def main() -> int:
             return int(args.check and bool(changed))
         else:
             selected = select(rules, args.category, args.company, args.model)
+            for warning in unknown_names(args.skill, rules, args.company, args.model):
+                print(f"Warning: {warning}", file=sys.stderr)
             print(json.dumps(selected, ensure_ascii=False, indent=2) if args.format == "json"
                   else "\n\n".join(render_rule(rule) for rule in selected))
     except (ValueError, OSError) as error:

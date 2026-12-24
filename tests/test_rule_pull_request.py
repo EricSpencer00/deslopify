@@ -105,7 +105,7 @@ class ProposalWorkflowTests(unittest.TestCase):
         records = workflow.rules.load_rules(self.root / "deslopify")
         record = next(r for r in records if r["id"] == "openai-no-unfitting-creatures")
         self.assertEqual(record["rule"], "Describe a supported capability.")
-        self.assertEqual(len(records), 33)
+        self.assertEqual(len(records), len(list((ROOT / 'deslopify/rules').rglob('*.json'))))
 
     def test_rerun_merges_other_accepted_rules_and_rebuilds_conflicts(self):
         self.run_workflow()
